@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Light</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .box {
+      background: black;
+      width: 80px;
+      padding: 15px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .light {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .red {
+      background: red;
+    }
+
+    .yellow {
+      background: yellow;
+    }
+
+    .green {
+      background: green;
+    }
+
+    #timer {
+      background: black;
+      color: white;
+      padding: 20px 30px;
+      font-size: 40px;
+      font-weight: bold;
+      border-radius: 20px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="box">
+    <div id="red" class="light"></div>
+    <div id="yellow" class="light"></div>
+    <div id="green" class="light"></div>
+  </div>
+  <div id="timer"></div>
+
+  <script type="text/javascript">
+    const red = document.getElementById("red")
+    const yellow = document.getElementById("yellow")
+    const green = document.getElementById("green")
+    const timer = document.getElementById("timer")
+
+    //countdown
+    function count(second) {
+      let start = second
+      timer.textContent = start
+      const val = setInterval(() => {
+        start--
+        if (start > 0) {
+          timer.textContent = start
+        } else {
+          clearInterval(val)
+        }
+      }, 1000)
+    }
+
+    function startTraffic() {
+      // red 3s
+      green.classList.remove("green")
+      red.classList.add("red")
+      count(3)
+      setTimeout(() => {
+        //yellow 2s
+        red.classList.remove("red")
+        yellow.classList.add("yellow")
+        count(2)
+        setTimeout(() => {
+          //green 3s
+          yellow.classList.remove("yellow")
+          green.classList.add("green")
+          count(3)
+          setTimeout(startTraffic, 3000)
+        }, 2000)
+      }, 3000)
+    }
+    startTraffic()
+  </script>
+</body>
+
+</html>
